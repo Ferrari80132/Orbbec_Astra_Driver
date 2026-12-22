@@ -1,3 +1,0 @@
-/home/ferrari/orbbec_camera/build/CMakeFiles/orbbec_demo.dir
-/home/ferrari/orbbec_camera/build/CMakeFiles/edit_cache.dir
-/home/ferrari/orbbec_camera/build/CMakeFiles/rebuild_cache.dir
