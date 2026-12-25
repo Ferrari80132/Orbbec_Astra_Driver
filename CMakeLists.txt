@@ -30,3 +30,27 @@ set_target_properties(orbbec_demo PROPERTIES
 add_custom_command(TARGET orbbec_demo POST_BUILD
   COMMAND ${CMAKE_COMMAND} -E copy_directory
           ${ORBBEC_ROOT}/libs/OpenNI2 $<TARGET_FILE_DIR:orbbec_demo>/OpenNI2)
+
+# Point cloud demo: depth -> XYZ, saved as PLY + PCD
+add_executable(pointcloud_demo
+  src/OrbbecCamera.cpp
+  src/pointcloud_demo.cpp)
+
+target_include_directories(pointcloud_demo PRIVATE
+  ${ORBBEC_ROOT}/Include
+  ${ORBBEC_ROOT}/src
+  ${OpenCV_INCLUDE_DIRS})
+
+target_link_directories(pointcloud_demo PRIVATE ${ORBBEC_ROOT}/libs)
+target_link_libraries(pointcloud_demo PRIVATE OpenNI2 ${OpenCV_LIBS} pthread)
+
+set_target_properties(pointcloud_demo PROPERTIES
+  BUILD_RPATH ${ORBBEC_ROOT}/libs)
+
+# Saved clouds go to <project root>/CloudPoint regardless of the working directory
+target_compile_definitions(pointcloud_demo PRIVATE
+  CLOUD_DIR="${ORBBEC_ROOT}/CloudPoint")
+
+add_custom_command(TARGET pointcloud_demo POST_BUILD
+  COMMAND ${CMAKE_COMMAND} -E copy_directory
+          ${ORBBEC_ROOT}/libs/OpenNI2 $<TARGET_FILE_DIR:pointcloud_demo>/OpenNI2)

@@ -17,6 +17,8 @@ public:
 
     bool isOpen() const { return opened_; }
     bool hasColor() const { return hasColor_; }
+    // Depth stream, needed for openni::CoordinateConverter.
+    const openni::VideoStream& depthStream() const { return depth_; }
 
     // depth16: CV_16UC1 in millimetres.
     bool grabDepth(cv::Mat& depth16, int timeoutMs = 2000);
